@@ -1,0 +1,49 @@
+<title>Password Change</title>
+<body>
+
+    <div class="container">
+        <h2 style="text-align:center">Password Change</h2>
+        <form id="passwordChangeForm" onsubmit="return confirmPasswordChange()">
+            <table>
+                <tr>
+                    <td>Email:</td>
+                    <td>
+                        <input type="email" name="email" required />
+                    </td>
+                </tr>
+                <tr>
+                    <td>Password:</td>
+                    <td>
+                        <input type="password" name="pwd" required id="password" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>Confirm Password:</td>
+                    <td>
+                        <input type="password" name="confirm_pwd" required id="confirm_password" />
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align: center;">
+                        <input type="submit" value="Confirm" />
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+    
+    <script>
+        function confirmPasswordChange() {
+      
+      var password = document.getElementById("password").value;
+      var confirmPassword = document.getElementById("confirm_password").value;
+      if (password !== confirmPassword) {
+          alert("Passwords do not match. Please try again.");
+          return false; 
+      }
+      alert("Password changed successfully.");
+      return true; 
+  }
+    </script>
+    
+    </body>

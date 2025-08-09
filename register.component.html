@@ -1,0 +1,87 @@
+<body style="background-image:url('../images/pink4.jpg')">
+<div class="container">
+    <h2 style="text-align: center;">Boutique Shopping Registration</h2>
+    <form #regForm="ngForm" (ngSubmit)="onSubmit()">
+      <table>
+        <tr>
+          <td>Enter Username:</td>
+          <td>
+            <input type="text" name="uname" [(ngModel)]="user.uname" #uname="ngModel" required minlength="3" placeholder="User name" />
+            <div *ngIf="uname.invalid && (uname.dirty || uname.touched)">
+              <div *ngIf="uname.errors?.['required']">Username is required.</div>
+              <div *ngIf="uname.errors?.['minlength']">Username must be at least 3 characters.</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>Enter Password:</td>
+          <td>
+            <input type="password" name="pwd" [(ngModel)]="user.pwd" #pwd="ngModel" required minlength="6" placeholder="Password" />
+            <div *ngIf="pwd.invalid && (pwd.dirty || pwd.touched)">
+              <div *ngIf="pwd.errors?.['required']">Password is required.</div>
+              <div *ngIf="pwd.errors?.['minlength']">Password must be at least 6 characters.</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>Enter Email:</td>
+          <td>
+            <input type="email" name="email" [(ngModel)]="user.email" #email="ngModel" required email placeholder="Email" />
+            <div *ngIf="email.invalid && (email.dirty || email.touched)">
+              <div *ngIf="email.errors?.['required']">Email is required.</div>
+              <div *ngIf="email.errors?.['email']">Please enter a valid email.</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>Enter Date of Birth:</td>
+          <td>
+            <input type="date" name="dob" [(ngModel)]="user.dob" #dob="ngModel" required [max]="maxDob" />
+            <div *ngIf="dob.invalid && (dob.dirty || dob.touched)">
+              <div *ngIf="dob.errors?.['required']">Date of birth is required.</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>Enter Phone Number:</td>
+          <td>
+            <input type="tel" name="phone" [(ngModel)]="user.phone" #phone="ngModel" required pattern="[0-9]{10}" placeholder="Phone number" />
+            <div *ngIf="phone.invalid && (phone.dirty || phone.touched)">
+              <div *ngIf="phone.errors?.['required']">Phone number is required.</div>
+              <div *ngIf="phone.errors?.['pattern']">Please enter a valid 10-digit phone number.</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>Shipping Address:</td>
+          <td>
+            <input type="text" name="address" [(ngModel)]="user.address" #address="ngModel" required placeholder="Address" />
+            <div *ngIf="address.invalid && (address.dirty || address.touched)">
+              <div *ngIf="address.errors?.['required']">Address is required.</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <input type="checkbox" name="terms" [(ngModel)]="user.terms" #terms="ngModel" required />
+            I agree to terms and conditions
+            <div *ngIf="terms.invalid && (terms.dirty || terms.touched)">
+              <div *ngIf="terms.errors?.['required']">You must agree to the terms.</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <button type="submit" [disabled]="regForm.invalid" class="btn">Register</button>
+            <button type="button" (click)="regForm.reset()" class="btn">Reset</button>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Already have an account? <a href="/login">Login here</a></p>
+          </td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</body>

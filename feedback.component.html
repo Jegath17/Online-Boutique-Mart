@@ -1,0 +1,38 @@
+<div class="feedback-container">
+    <h2>Feedback Form</h2>
+    <form (ngSubmit)="submitFeedback()">
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" [(ngModel)]="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" [(ngModel)]="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="message">Message:</label>
+            <textarea id="message" [(ngModel)]="message" name="message" required></textarea>
+        </div>
+        <div class="form-group">
+            <label>Rating:</label>
+            <div class="rating">
+                <span (click)="rating = 1" [class.active]="rating >= 1">★</span>
+                <span (click)="rating = 2" [class.active]="rating >= 2">★</span>
+                <span (click)="rating = 3" [class.active]="rating >= 3">★</span>
+                <span (click)="rating = 4" [class.active]="rating >= 4">★</span>
+                <span (click)="rating = 5" [class.active]="rating >= 5">★</span>
+            </div>
+        </div>
+        <button type="submit">Submit Feedback</button>
+        <button (click)="goBackToHome()">Go to Home</button>
+    </form>
+
+    <div class="popup" *ngIf="showPopup">
+        <div class="popup-content">
+            <h3>🎉 Thank You! 🎉</h3>
+            <p>😊✨✨ Your feedback has been submitted successfully. ✨✨😊</p>
+            <button (click)="closePopup()">Close</button>
+            <li><a href="#home">Logout</a></li> 
+        </div>
+    </div>
+</div>

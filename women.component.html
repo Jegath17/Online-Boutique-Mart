@@ -1,0 +1,41 @@
+<video autoplay loop muted id="backgroundVideo">
+    <source src="/video/vd4.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<div class="cart-icon" (click)="navigateToPayment(cartCount)">
+    🛒 <span id="cartCountIcon">{{ cartCount }}</span>
+</div>
+
+<div class="search-bar">
+    <input type="text" placeholder="Search for a dress..." id="searchInput" (keyup)="searchProducts()" />
+    <button type="button" class="search-button">Search</button>
+</div>
+
+<div class="products" id="products">
+    <h2>Women's Collection</h2>
+    <div class="product-grid">
+        <div class="product-item" *ngFor="let product of products">
+            <img [src]="product.img" alt="{{ product.name }}" 
+                 (mouseover)="resizeImage($event.target, 1.1)" 
+                 (mouseout)="resizeImage($event.target, 1)">
+            <h3>{{ product.name }}</h3>
+            <p>${{ product.price }}</p>
+            <button (click)="showDetails(product)" class="btn">View</button>
+            <button (click)="orderNow(product)" class="btn">Order Now</button>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="selectedDress" class="modal" id="detailsModal">
+    <div class="modal-content">
+        <span class="close" (click)="closeModal()">×</span>
+        <h3>{{ selectedDress.name }}</h3>
+       <img [src]="selectedDress.img" alt="{{ selectedDress.name }}" style="width: 100px; height: 100px; object-fit: cover; margin-right: 10px; vertical-align: middle;">
+
+        <p><strong>Price:</strong> ${{ selectedDress.price }}</p>
+        <p><strong>Stock Available:</strong> {{ selectedDress.stock }}</p>
+        <button class="btn" (click)="addToCart(selectedDress)">Add to Cart</button>
+        <a [routerLink]="['/payment']" [queryParams]="{ amount: selectedDress.price }" class="btn order-now-btn">Order Now</a>
+    </div>
+</div>

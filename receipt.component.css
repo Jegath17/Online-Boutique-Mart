@@ -1,0 +1,24 @@
+.receipt-container {
+    padding: 20px;
+    background-color: rgb(153, 218, 201);
+    border: 1px solid #594bdd;
+    border-radius: 5px;
+    width: 300px;
+    margin: auto;
+    text-align: left;
+  }
+  
+  h2 {
+    text-align: center;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo h1 {
+    margin-left: 10px;
+}
+.body{
+  background-color:aquamarine;
+}

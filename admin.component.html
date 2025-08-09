@@ -1,0 +1,100 @@
+<video autoplay loop muted id="backgroundVideo">
+  <source src="/video/video4.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+<body>
+<div class="admin-container">
+  <h2>{{ dress._id ? 'Edit Dress' : 'Add Dress' }}</h2>
+  <form (ngSubmit)="onSubmit()" #dressForm="ngForm">
+    <div>
+      <label for="name">Dress Name:</label>
+      <input type="text" id="name" required [(ngModel)]="dress.name" name="name">
+    </div>
+    <div>
+      <label for="price">Price:</label>
+      <input type="number" id="price" required [(ngModel)]="dress.price" name="price">
+    </div>
+    <div>
+      <label for="color">Color:</label>
+      <input type="text" id="color" required [(ngModel)]="dress.color" name="color">
+    </div>
+    <div>
+      <label for="size">Size:</label>
+      <select id="size" required [(ngModel)]="dress.size" name="size">
+        <option value="" disabled selected>Select Size</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+      </select>
+    </div>
+    <div>
+      <label for="stock">Stock Availability:</label>
+      <input type="number" id="stock" required [(ngModel)]="dress.stock" name="stock">
+    </div>
+    <div>
+      <label for="image">Image URL:</label>
+      <input type="text" id="image" required [(ngModel)]="dress.images" name="image">
+    </div>
+    <div>
+      <label for="category">Category:</label>
+      <select id="category" required [(ngModel)]="dress.category" name="category">
+        <option value="women">Women</option>
+        <option value="men">Men</option>
+        <option value="kids">Kids</option>
+      </select>
+    </div>
+    <button type="submit">{{ dress._id ? 'Update Dress' : 'Add Dress' }}</button>
+  </form>
+  
+  <button (click)="back()" class="btn">Logout</button>
+  
+  <button type="btn" value="Show/Hide" (click)="hi($event.target)" >ShowDress/Hide</button>
+  
+  <div *ngIf="show">
+    
+  <ul>
+    <h2>All Dresses</h2>
+    <li *ngFor="let dress of dresses">
+      
+      <h3>{{ dress.name }}</h3>
+      <p>Price: {{ dress.price }}</p>
+      <p>Color: {{ dress.color }}</p>
+      <p>Size: {{ dress.size }}</p>
+      <p>Stock: {{ dress.stock }}</p>
+      <img *ngIf="dress.images" [src]="dress.images" alt="{{ dress.name }}" style="width: 100px; height: auto;">
+      <button (click)="editDress(dress)">Edit</button>
+      <button (click)="deleteDress(dress._id)">Delete</button>
+    </li>
+  </ul>
+  </div>
+
+  <h2>Transaction History</h2>
+  <select [(ngModel)]="searchName" (change)="searchTransactions()">
+    <option value="" disabled selected>select a user</option>
+    <option *ngFor="let username of usernames" [value]="username">{{ username }}</option>
+</select>
+  <ul>
+      <table>
+        <thead>
+          <tr>
+            <th>Purchase Date</th>
+            <th>Quantity</th>
+            <th>Total Amount</th>
+            <th>Shipping Address</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let transaction of transactions">
+            
+            <td>{{ transaction.purchaseDate | date }}</td>
+            <td>{{ transaction.quantity }}</td>
+            <td>${{ transaction.totalAmount.toFixed(2) }}</td>
+            <td>{{ transaction.address }}</td>
+          </tr>
+        </tbody>
+      </table>
+  </ul>
+</div>
+</body>

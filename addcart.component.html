@@ -1,0 +1,13 @@
+<body>
+    <h2>Your Shopping Cart</h2>
+    <div id="cartItems">
+        <div *ngIf="cartItems.length === 0">Your cart is empty.</div>
+        <div *ngFor="let item of cartItems" class="cart-item">
+            <img [src]="item.dress.images" alt="{{ item.dress.name }}" style="width: 50px; height: auto; margin-right: 10px; vertical-align: middle;">
+            <span>{{ item.dress.name }} - Rs{{ item.dress.price }} x {{ item.quantity }} = ${{ item.dress.price * item.quantity }}</span>
+            <button class="btn" (click)="proceedToPayment(item)">Pay Now</button>
+        </div>
+    </div>
+    
+    <button (click)="back()" class="btn">Back</button>
+</body>

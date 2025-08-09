@@ -1,0 +1,40 @@
+<header>
+  <div class="logo">
+      <img src="../images/logo1.jpg" alt="Online Boutique Mart Logo" style="max-width: 100px; height: auto;">
+      <div id="dynamicText">{{ dynamicText }}</div>
+  </div>
+  
+  <nav>
+      <ul>
+          <li><a href="all">Dress Collections</a></li> 
+          <li><a href="contact">Contact</a></li>
+          <button class="btn btn-light" (click)="logout()">Logout</button> 
+      </ul>
+  </nav>
+  <div id="welcomeMessage" *ngIf="uname">
+      <h2>Hey {{ uname }} Your Orders!</h2>
+  </div>
+</header>
+<body style="background-image: url('../images/iii3.jpg')">
+<div class="transaction-history">
+    <h2>Transaction History for {{ uname }}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Purchase Date</th>
+          <th>Quantity</th>
+          <th>Total Amount</th>
+          <th>Shipping Address</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let transaction of transactions">
+          <td>{{ transaction.purchaseDate | date }}</td>
+          <td>{{ transaction.quantity }}</td>
+          <td>{{ transaction.totalAmount.toFixed(2) |currency:"INR"}}</td>
+          <td>{{ transaction.address }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>

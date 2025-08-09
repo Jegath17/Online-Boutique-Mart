@@ -1,0 +1,56 @@
+<video autoplay loop muted id="backgroundVideo">
+  <source src="/video/vd4.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+<div class="cart-icon" (click)="navigateToCart()">
+  🛒 <span id="cartCountIcon">{{ cartCount }}</span>
+</div>
+
+
+<button (click)="back()" class="btn">Back</button>
+
+<div class="search-bar">
+  <input type="text" placeholder="Search for a dress..." id="searchInput" [(ngModel)]="searchTerm" (keyup)="searchProducts()" />
+  <button type="button" class="search-button" (click)="searchProducts()">Search</button>
+</div>
+ 
+<div class="filter-container">
+  <button (click)="setCategory('All')" class="btn">All</button>
+  <button (click)="setCategory('men')" class="btn">Men</button>
+  <button (click)="setCategory('women')" class="btn">Women</button>
+  <button (click)="setCategory('kids')" class="btn">Kids</button>
+</div>
+
+<div class="products" id="products">
+  <h2>Dress Collection</h2>
+  <div class="product-grid">
+      <div class="product-item" *ngFor="let product of filteredProducts">
+          <img [src]="product.images" alt="{{ product.name }}" 
+               (mouseover)="resizeImage($event.target, 1.1)" 
+               (mouseout)="resizeImage($event.target, 1)">
+          <h3>{{ product.name }}</h3>
+          <h4>Price: {{ product.price | currency:"INR" }}</h4>
+          <h4>Colour: {{ product.color }}</h4>
+          <h4>Stock Available: {{ product.stock }}</h4>
+          <h4>Size: {{ product.size }}</h4>
+          <button (click)="addToCart(product)" class="btn">Add to Cart</button>
+          
+      </div>
+  </div>
+</div>
+
+
+<div *ngIf="selectedDress" class="modal" id="detailsModal">
+  <div class="modal-content">
+    <span class="close" (click)="closeModal()">×</span>
+    <h3>{{ selectedDress.name }}</h3>
+    <p><strong>Price:</strong> ${{ selectedDress.price }}</p>
+    <p><strong>Color:</strong> {{ selectedDress.color }}</p>
+    <p><strong>Stock Available:</strong> {{ selectedDress.stock }}</p>
+    <p><strong>Size:</strong> {{ selectedDress.size }}</p>
+    <img [src]="selectedDress.images" alt="{{ selectedDress.name }}">
+    <button (click)="addToCart(selectedDress)">Add to Cart</button>
+    <a [routerLink]="['/payment']" [queryParams]="{ amount: selectedDress.price }" class="btn order-now-btn">Order Now</a>
+  </div>
+</div>
